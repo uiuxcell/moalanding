@@ -10,22 +10,10 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>html,body{margin:0;background:rgb(12,10,15)}*{box-sizing:border-box}a{color:rgb(65,133,255);text-decoration:none}a:hover{color:rgb(112,160,255)}::selection{background:rgba(65,133,255,0.4)}</style>
+<style>html,body{margin:0;background:rgb(12,10,15)}html,body{overflow-y:visible !important;height:auto !important;touch-action:manipulation}*{box-sizing:border-box}a{color:rgb(65,133,255);text-decoration:none}a:hover{color:rgb(112,160,255)}::selection{background:rgba(65,133,255,0.4)}</style>
 </helmet>
 <div ref="{{ rootRef }}" style="position:relative;background:rgb(12,10,15);color:#fff;font-family:Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip">
 
-  <sc-if value="{{ showToggle }}" hint-placeholder-val="{{ true }}">
-    <div style="position:fixed;inset:0;z-index:1000;background:#1b1a20;display:flex;align-items:center;justify-content:center;padding:76px 16px 16px">
-      <div style="position:relative;flex-shrink:0;width:{{ frameBoxW }};height:{{ frameBoxH }};border-radius:{{ frameRadius }};overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,0.12), 0 24px 60px rgba(0,0,0,0.5);background:rgb(12,10,15)">
-        <iframe src="{{ frameSrc }}" title="Preview" style="position:absolute;left:0;top:0;width:{{ frameW }};height:{{ frameH }};border:0;transform:{{ frameScale }};transform-origin:0 0"></iframe>
-      </div>
-    </div>
-    <div style="position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1001;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,20,26,0.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 6px 24px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.12)">
-      <div onClick="{{ setPC }}" style="padding:8px 18px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;cursor:pointer;color:{{ pcColor }};background:{{ pcBg }};transition:background .2s, color .2s">PC</div>
-      <div onClick="{{ setMO }}" style="padding:8px 18px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;cursor:pointer;color:{{ moColor }};background:{{ moBg }};transition:background .2s, color .2s">MO</div>
-      <span style="align-self:center;padding:0 8px 0 4px;font-size:11px;color:rgba(255,255,255,0.45);white-space:nowrap">{{ frameLabel }}</span>
-    </div>
-  </sc-if>
 
 <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
   <section data-screen-label="01 Intro" style="position:relative;height:100vh;min-height:560px;overflow:hidden;background:#fff">
@@ -728,6 +716,7 @@ class Component extends DCLogic {
     this.onScroll = () => this.req();
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    document.body.style.overflow = ''; document.documentElement.style.overflow = '';
     this.initSmooth();
     this.io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; this.io.unobserve(e.target); }
