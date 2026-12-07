@@ -261,7 +261,7 @@
             <div data-reveal="up" data-delay="100" onPointerDown="{{ aSwDown }}" onPointerUp="{{ aSwUp }}" onPointerCancel="{{ aSwCancel }}" style="cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch;gap:32px">
               <div data-slider-track style="position:relative;width:240px;height:324px;flex-shrink:0;border-radius:16px;overflow:hidden;background:rgb(66,75,102)">
                 <sc-for list="{{ members }}" as="m" hint-placeholder-count="1">
-                  <div style="position:absolute;inset:0;opacity:{{ m.op }};visibility:{{ m.vis }};transform:{{ m.tf }};pointer-events:{{ m.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s">
+                  <div style="position:absolute;inset:0;opacity:{{ m.op }};visibility:{{ m.vis }};pointer-events:{{ m.pe }};transition:opacity .45s ease, visibility .45s">
                     <sc-for list="{{ m.layers }}" as="y" hint-placeholder-count="1">
                       <div style="position:absolute;left:{{ y.l }};top:{{ y.t }};width:{{ y.w }};height:{{ y.h }};background:{{ y.bg }};transform:{{ y.tf }};transform-origin:0 0"></div>
                     </sc-for>
@@ -514,7 +514,7 @@
           <div onPointerDown="{{ aSwDown }}" onPointerUp="{{ aSwUp }}" onPointerCancel="{{ aSwCancel }}" style="cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;display:flex;align-items:center;gap:min(5.556vw, 40px)">
             <div data-slider-track style="position:relative;width:min(33.333vw, 240px);height:min(45vw, 324px);flex-shrink:0;border-radius:min(2.222vw, 16px);overflow:hidden;background:rgb(66,75,102)">
               <sc-for list="{{ members }}" as="m" hint-placeholder-count="1">
-                <div style="position:absolute;inset:0;opacity:{{ m.op }};visibility:{{ m.vis }};transform:{{ m.tf }};pointer-events:{{ m.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s">
+                <div style="position:absolute;inset:0;opacity:{{ m.op }};visibility:{{ m.vis }};pointer-events:{{ m.pe }};transition:opacity .45s ease, visibility .45s">
                   <div style="position:absolute;left:0;top:0;width:240px;height:324px;transform:{{ moPhotoT }};transform-origin:0 0">
                     <sc-for list="{{ m.layers }}" as="y" hint-placeholder-count="1">
                       <div style="position:absolute;left:{{ y.l }};top:{{ y.t }};width:{{ y.w }};height:{{ y.h }};background:{{ y.bg }};transform:{{ y.tf }};transform-origin:0 0"></div>
