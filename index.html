@@ -734,7 +734,6 @@ class Component extends DCLogic {
     }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     this.scan();
     this.req();
-    if (!this.isEmbed() && !window.__MOA_SHARE) document.body.style.overflow = 'hidden';
   }
   isEmbed() { return typeof location !== 'undefined' && /[?&]embed=1/.test(location.search); }
   componentDidUpdate() { this.syncVideo(); const m = this.state.vw < 1100; if (m !== this._lastMob) { this._lastMob = m; this.curScreen = null; } this.scan(); this.req(); }
