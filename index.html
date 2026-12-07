@@ -386,7 +386,7 @@
             <div style="padding:min(1.667vw, 12px) min(3.333vw, 24px);border-radius:min(16.667vw, 120px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px min(5.556vw, 40px) min(11.111vw, 80px) 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:min(2.778vw, 20px);line-height:1;white-space:nowrap">Goal</div>
             <h2 style="margin:0;font-weight:700;font-size:min(6.667vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line;word-break:keep-all">이런 목표로 시작했어요</h2>
           </div>
-          <div data-goal data-reveal="up" data-delay="120" onPointerDown="{{ gDown }}" onPointerMove="{{ gMove }}" onPointerUp="{{ gUp }}" onPointerCancel="{{ gUp }}" onPointerLeave="{{ gUp }}" onClick="{{ gClick }}" style="position:relative;width:calc(100% + min(6.667vw, 48px));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y pan-x;-webkit-mask-image:linear-gradient(90deg, #000 33.76%, rgba(0,0,0,0.2) 82.98%);mask-image:linear-gradient(90deg, #000 33.76%, rgba(0,0,0,0.2) 82.98%)">
+          <div data-goal data-reveal="up" data-delay="120" onTouchStart="{{ gTS }}" onTouchMove="{{ gTM }}" onTouchEnd="{{ gTE }}" onTouchCancel="{{ gTE }}" onPointerDown="{{ gSDown }}" onPointerUp="{{ gSUp }}" onPointerCancel="{{ gSCancel }}" onClick="{{ gClick }}" style="position:relative;width:calc(100% + min(6.667vw, 48px));overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg, #000 33.76%, rgba(0,0,0,0.2) 82.98%);mask-image:linear-gradient(90deg, #000 33.76%, rgba(0,0,0,0.2) 82.98%)">
             <div data-goal-track style="display:flex;align-items:center;gap:min(25vw, 180px);width:max-content;padding-right:min(55.556vw, 400px)">
               <sc-for list="{{ goals }}" as="g" hint-placeholder-count="3">
                 <div data-goal-card style="flex-shrink:0;display:flex;flex-direction:column;gap:min(3.333vw, 24px)">
@@ -509,6 +509,8 @@
         </div>
       </section>
 
+      <div data-about-pin style="position:relative">
+      <div data-about-stick style="position:sticky;top:40px;display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
       <section data-screen-label="08 About Us" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
           <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:min(3.333vw, 24px)">
             <div style="padding:min(1.667vw, 12px) min(3.333vw, 24px);border-radius:min(16.667vw, 120px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px min(5.556vw, 40px) min(11.111vw, 80px) 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:min(2.778vw, 20px);line-height:1;white-space:nowrap">About Us</div>
@@ -548,7 +550,6 @@
           </div>
         </div>
       </section>
-
       <section data-screen-label="09 Our Journey" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
           <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:min(3.333vw, 24px)">
             <div style="padding:min(1.667vw, 12px) min(3.333vw, 24px);border-radius:min(16.667vw, 120px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px min(5.556vw, 40px) min(11.111vw, 80px) 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:min(2.778vw, 20px);line-height:1;white-space:nowrap">Our Journey</div>
@@ -585,6 +586,9 @@
           </div>
         </div>
       </section>
+      </div>
+      <div data-about-spacer style="height:0px"></div>
+      </div>
     </div>
   </div>
 </sc-if>
@@ -611,13 +615,42 @@ class Component extends DCLogic {
   gDown = e => { if (e.pointerType !== 'mouse') return; const el = e.currentTarget; cancelAnimationFrame(el._tw); this.drag = { x: e.clientX, s: el.scrollLeft, moved: false }; el.style.cursor = 'grabbing'; };
   gMove = e => { if (!this.drag) return; const el = e.currentTarget; const dx = e.clientX - this.drag.x; if (Math.abs(dx) > 3) this.drag.moved = true; el.scrollLeft = this.drag.s - dx; };
   gUp = e => { if (!this.drag) return; this.dragged = this.drag.moved; this.drag = null; e.currentTarget.style.cursor = 'grab'; };
+  gTS = e => { const t = e.touches[0]; if (!t) return; const el = e.currentTarget; cancelAnimationFrame(el._tw); this._gt = { x: t.clientX, y: t.clientY, s: el.scrollLeft, mode: null, dx: 0 }; };
+  gTM = e => {
+    const d = this._gt, t = e.touches[0]; if (!d || !t) return;
+    const dx = t.clientX - d.x, dy = t.clientY - d.y;
+    if (!d.mode) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; d.mode = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v'; }
+    if (d.mode === 'h') { d.dx = dx; e.currentTarget.scrollLeft = d.s - dx; }
+  };
+  gTE = e => {
+    const d = this._gt; this._gt = null; if (!d || d.mode !== 'h') return;
+    this._gtEnd = Date.now();
+    this.goalStep(e.currentTarget, Math.abs(d.dx) > 40 ? (d.dx < 0 ? 1 : -1) : 0);
+  };
+  gSDown = e => { if (e.pointerType === 'touch' || (e.button !== undefined && e.button !== 0)) return; this._gs = { x: e.clientX, y: e.clientY }; };
+  gSCancel = () => { this._gs = null; };
+  gSUp = e => {
+    const s = this._gs; this._gs = null; if (!s) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy)) return;
+    if (e.pointerType === 'mouse') this.dragged = true;
+    this.goalStep(e.currentTarget, dx < 0 ? 1 : -1);
+  };
+  goalStep(el, d) {
+    const cards = el.querySelectorAll('[data-goal-card]'); if (!cards.length) return;
+    const cur = this.goalIdx ?? 0, next = Math.max(0, Math.min(cards.length - 1, cur + d));
+    this.goalIdx = next; this.goalWant = next; this._goalLock = performance.now() + 650;
+    this.tweenScroll(el, Math.min(cards[next].offsetLeft, el.scrollWidth - el.clientWidth), 550);
+  }
   gClick = e => {
+    if (Date.now() - (this._gtEnd || 0) < 500) return;
     if (this.dragged) { this.dragged = false; return; }
     const el = e.currentTarget, cards = el.querySelectorAll('[data-goal-card]');
     if (!cards.length) return;
     let cur = 0, best = Infinity;
     cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - el.scrollLeft); if (d < best) { best = d; cur = i; } });
     const next = (cur + 1) % cards.length;
+    this.goalIdx = next; this.goalWant = next;
     this.tweenScroll(el, Math.min(cards[next].offsetLeft, el.scrollWidth - el.clientWidth), 500);
   };
   slider(key, data, listName, tName, gap) {
@@ -849,12 +882,26 @@ class Component extends DCLogic {
       { const tr = gw.querySelector('[data-goal-track]'), lc = cards[cards.length - 1]; if (tr && lc) { const need = Math.max(20, gw.clientWidth - lc.offsetWidth) + 'px'; if (tr.style.paddingRight !== need) tr.style.paddingRight = need; } }
       const go = i => { if (cards[i]) this.tweenScroll(gw, Math.min(cards[i].offsetLeft, gw.scrollWidth - gw.clientWidth), 550); };
       const now = performance.now();
+      if (target !== this._goalSeen) { this._goalSeen = target; this.goalWant = target; }
+      const want = this.goalWant ?? target;
       if (this.goalIdx === undefined) { this.goalIdx = target; if (cards[target]) this.tweenScroll(gw, Math.min(cards[target].offsetLeft, gw.scrollWidth - gw.clientWidth), 0); }
-      else if (target !== this.goalIdx && !(this._goalLock > now)) {
-        this.goalIdx += Math.sign(target - this.goalIdx);
+      else if (want !== this.goalIdx && !(this._goalLock > now)) {
+        this.goalIdx += Math.sign(want - this.goalIdx);
         this._goalLock = now + 650;
         go(this.goalIdx);
         clearTimeout(this._goalT); this._goalT = setTimeout(() => this.req(), 670);
+      }
+    }
+    const ap = root.querySelector('[data-about-pin]');
+    if (ap) {
+      const sp = ap.querySelector('[data-about-spacer]'), n = (ap.querySelector('[data-slider-track]') || { children: [] }).children.length, STEP = 420;
+      const need = Math.max(0, n - 1) * STEP + 'px'; if (sp.style.height !== need) sp.style.height = need;
+      const r = ap.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) { this._aboutSeen = null; if (this.state.aboutIdx !== 0) this.setState({ aboutIdx: 0 }); }
+      else {
+        const t = Math.max(0, Math.min(n - 1, Math.floor((40 - r.top) / STEP + 0.5)));
+        if (this._aboutSeen == null) this._aboutSeen = t;
+        else if (t !== this._aboutSeen) { const up = t > this._aboutSeen; this._aboutSeen = t; if (up && t > this.state.aboutIdx) this.setState({ aboutIdx: t }); }
       }
     }
     const ms = root.querySelector('[data-mo-stack]');
@@ -980,7 +1027,7 @@ class Component extends DCLogic {
       vPct: (this.state.vDur ? (this.state.vCur / this.state.vDur) * 100 : 0) + '%',
       vToggle: this.vToggle, vTime: this.vTime, vPlay: this.vPlay, vPause: this.vPause, vVol: this.vVol, vMute: this.vMute, vFull: this.vFull,
       vSeekDown: this.vSeekDown, vSeekMove: this.vSeekMove, vSeekUp: this.vSeekUp,
-      gDown: this.gDown, gMove: this.gMove, gUp: this.gUp, gClick: this.gClick, swapBrand: this.swapBrand,
+      gDown: this.gDown, gMove: this.gMove, gUp: this.gUp, gClick: this.gClick, gSDown: this.gSDown, gSUp: this.gSUp, gSCancel: this.gSCancel, gTS: this.gTS, gTM: this.gTM, gTE: this.gTE, swapBrand: this.swapBrand,
       ...(() => {
         const lf = this.state.brandFront === 'logo';
         const front = 'translateY(clamp(72px, 5vw, 96px))', back = 'translateY(0px)';
