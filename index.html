@@ -90,32 +90,6 @@
     <div style="position:relative;max-width:1304px;margin:0 auto;padding-right:min(100px, max(0px, calc(100vw - 1244px)));display:flex;flex-direction:column;gap:clamp(100px, 8.33vw, 160px)">
 
       <div style="display:flex;gap:clamp(40px, 6.25vw, 120px);justify-content:{{ blockJustify }}">
-        <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><div style="flex:0 0 360px"></div></sc-if>
-        <div data-goal-pin style="flex:1 1 0;min-width:0;max-width:724px">
-        <section data-screen-label="03 Goal" style="position:sticky;top:max(80px, calc(50vh - 240px));display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
-          <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px">
-            <div style="padding:12px 24px;border-radius:120px;background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:clamp(15px, 1.04vw, 20px);line-height:1;white-space:nowrap">Goal</div>
-            <h2 style="margin:0;font-weight:700;font-size:clamp(28px, 2.5vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line">이런 목표로 시작했어요</h2>
-          </div>
-          <div data-goal data-reveal="up" data-delay="120" onPointerDown="{{ gDown }}" onPointerMove="{{ gMove }}" onPointerUp="{{ gUp }}" onPointerCancel="{{ gUp }}" onPointerLeave="{{ gUp }}" onClick="{{ gClick }}" style="position:relative;width:{{ goalWrapW }};overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y pan-x;-webkit-mask-image:{{ goalMask }};mask-image:{{ goalMask }}">
-            <div data-goal-track style="display:flex;align-items:center;gap:clamp(40px, 9.375vw, 180px);width:max-content;padding-right:{{ goalPadR }}">
-              <sc-for list="{{ goals }}" as="g" hint-placeholder-count="3">
-                <div data-goal-card style="width:{{ goalCardW }};flex-shrink:0;display:flex;flex-direction:column;gap:24px">
-                  <span style="font-weight:600;font-size:16px;line-height:1.5;letter-spacing:-0.03em">{{ g.num }}</span>
-                  <div style="display:flex;flex-direction:column;gap:16px">
-                    <h3 style="margin:0;font-weight:600;font-size:clamp(26px, 2.08vw, 40px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line">{{ g.title }}</h3>
-                    <p style="margin:0;font-weight:400;font-size:clamp(16px, 1.04vw, 20px);line-height:1.5;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:pre-line">{{ g.desc }}</p>
-                  </div>
-                </div>
-              </sc-for>
-            </div>
-          </div>
-        </section>
-          <div data-goal-spacer style="height:{{ goalPinPad }}"></div>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:clamp(40px, 6.25vw, 120px);justify-content:{{ blockJustify }}">
         <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
           <aside style="flex:0 0 360px;position:relative">
             <div style="position:absolute;left:0;top:0;width:360px;height:100%;pointer-events:none">
@@ -133,6 +107,28 @@
           </aside>
         </sc-if>
         <div style="flex:1 1 0;min-width:0;max-width:724px;display:flex;flex-direction:column;gap:clamp(100px, 8.33vw, 160px)">
+            <div data-goal-pin style="position:relative;min-width:0">
+            <section data-screen-label="03 Goal" style="position:sticky;top:max(80px, calc(50vh - 240px));display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
+              <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px">
+                <div style="padding:12px 24px;border-radius:120px;background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:clamp(15px, 1.04vw, 20px);line-height:1;white-space:nowrap">Our Goal</div>
+                <h2 style="margin:0;font-weight:700;font-size:clamp(28px, 2.5vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line">이런 목표로 시작했어요</h2>
+              </div>
+              <div data-goal data-reveal="up" data-delay="120" onPointerDown="{{ gDown }}" onPointerMove="{{ gMove }}" onPointerUp="{{ gUp }}" onPointerCancel="{{ gUp }}" onPointerLeave="{{ gUp }}" onClick="{{ gClick }}" style="position:relative;width:{{ goalWrapW }};overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y pan-x;-webkit-mask-image:{{ goalMask }};mask-image:{{ goalMask }}">
+                <div data-goal-track style="display:flex;align-items:center;gap:clamp(40px, 9.375vw, 180px);width:max-content;padding-right:{{ goalPadR }}">
+                  <sc-for list="{{ goals }}" as="g" hint-placeholder-count="3">
+                    <div data-goal-card style="width:{{ goalCardW }};flex-shrink:0;display:flex;flex-direction:column;gap:24px">
+                      <span style="font-weight:600;font-size:16px;line-height:1.5;letter-spacing:-0.03em">{{ g.num }}</span>
+                      <div style="display:flex;flex-direction:column;gap:16px">
+                        <h3 style="margin:0;font-weight:600;font-size:clamp(26px, 2.08vw, 40px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line">{{ g.title }}</h3>
+                        <p style="margin:0;font-weight:400;font-size:clamp(16px, 1.04vw, 20px);line-height:1.5;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:pre-line">{{ g.desc }}</p>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </section>
+              <div data-goal-spacer style="height:{{ goalPinPad }}"></div>
+            </div>
 
           <section data-screen-sec="process" data-screen-label="04 Process" style="display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
             <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px">
@@ -198,7 +194,7 @@
                   </div>
                 </div>
               </div>
-              <div data-stack-card style="position:absolute;left:0;right:0;top:100px;z-index:2;transform:translate3d(0,100vh,0);will-change:transform">
+              <div data-stack-card style="position:absolute;left:0;right:0;top:100px;z-index:2;transform:translate3d(0,calc(100% - 76px),0);will-change:transform">
                 <div data-stack-in>
                   <div style="position:relative;width:100%;aspect-ratio:724 / 420;border-radius:20px;overflow:hidden;background:#fff;container-type:inline-size;box-shadow:0 -16px 48px rgba(0,0,0,0.35)">
                   <div style="position:absolute;left:-22.1cqw;top:-11.6cqw;width:144.2cqw;height:81.22cqw;background:url(assets/logo-card.webp) center / cover no-repeat"></div>
@@ -206,7 +202,7 @@
                   </div>
                 </div>
               </div>
-              <div data-stack-card style="position:absolute;left:0;right:0;top:200px;z-index:3;transform:translate3d(0,100vh,0);will-change:transform">
+              <div data-stack-card style="position:absolute;left:0;right:0;top:200px;z-index:3;transform:translate3d(0,calc(200% - 152px),0);will-change:transform">
                 <div data-stack-in>
     <div style="aspect-ratio:724 / 420;border-radius:20px;background:rgb(36,36,36);box-shadow:0 -16px 48px rgba(0,0,0,0.35);padding:clamp(24px, 2.5vw, 40px) clamp(20px, 2.5vw, 48px);display:flex;flex-direction:column;gap:clamp(28px, 2.24vw, 43px)">
                 <span style="font-weight:600;font-size:clamp(16px, 1.04vw, 20px);line-height:1.3;letter-spacing:-0.02em">Color</span>
@@ -230,7 +226,7 @@
               </div>
             </div>
             </div>
-            <div style="height:130vh"></div>
+            <div data-brand-spacer style="height:130vh"></div>
           </section>
 
           <section data-screen-sec="guide" data-screen-label="07 Guide" style="display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
@@ -256,55 +252,59 @@
             </div>
           </section>
 
-          <section data-screen-label="08 About Us" style="display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
+          <div data-about-pc style="position:relative">
+          <section data-screen-label="08 About Us" style="position:sticky;top:max(40px, calc(50vh - 360px));display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
             <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px">
               <div style="padding:12px 24px;border-radius:120px;background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:clamp(15px, 1.04vw, 20px);line-height:1;white-space:nowrap">About Us</div>
               <h2 style="margin:0;font-weight:700;font-size:clamp(28px, 2.5vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line">토큰 아껴쓰조를 소개해요</h2>
             </div>
-            <div data-reveal="up" data-delay="100" onPointerDown="{{ aboutDown }}" onPointerMove="{{ aboutMove }}" onPointerUp="{{ aboutUp }}" onPointerCancel="{{ aboutUp }}" style="overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y">
-              <div data-slider-track style="display:flex;align-items:stretch;gap:60px;transform:{{ aboutT }};transition:transform .5s cubic-bezier(.65,0,.35,1)">
+            <div data-reveal="up" data-delay="100" onPointerDown="{{ aSwDown }}" onPointerUp="{{ aSwUp }}" onPointerCancel="{{ aSwCancel }}" style="cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch;gap:32px">
+              <div data-slider-track style="position:relative;width:240px;height:324px;flex-shrink:0;border-radius:16px;overflow:hidden;background:rgb(66,75,102)">
                 <sc-for list="{{ members }}" as="m" hint-placeholder-count="1">
-                  <div style="flex:0 0 100%;min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch;gap:32px">
-                    <div style="position:relative;width:240px;height:324px;flex-shrink:0;border-radius:16px;overflow:hidden;background:rgb(66,75,102)">
-                      <sc-for list="{{ m.layers }}" as="y" hint-placeholder-count="1">
-                        <div style="position:absolute;left:{{ y.l }};top:{{ y.t }};width:{{ y.w }};height:{{ y.h }};background:{{ y.bg }};transform:{{ y.tf }};transform-origin:0 0"></div>
-                      </sc-for>
-                    </div>
-                    <div style="flex:0 1 424px;min-width:min(100%, 300px);display:flex;flex-direction:column;justify-content:space-between;gap:32px">
-                      <div style="display:flex;flex-direction:column;gap:24px">
-                        <span style="font-weight:600;font-size:clamp(20px, 1.46vw, 28px);line-height:1.5;letter-spacing:-0.02em;white-space:pre-line">{{ m.title }}</span>
-                        <span style="font-size:clamp(16px, 1.04vw, 20px);line-height:1.5;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:pre-line">{{ m.desc }}</span>
-                        <div style="display:flex;flex-direction:column;gap:12px">
-                          <div style="display:flex;align-items:center;gap:6px">
-                            <span style="font-weight:600;font-size:16px;line-height:1;white-space:nowrap">{{ m.en }}</span>
-                            <div style="width:1px;height:12px;background:rgb(85,85,85)"></div>
-                            <span style="font-size:16px;line-height:1;letter-spacing:-0.02em;white-space:nowrap">{{ m.ko }}</span>
-                          </div>
-                          <span style="font-size:16px;line-height:1;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:nowrap">CRD-CRG1-T2, UIUX Designer</span>
-                        </div>
-                      </div>
-                      <div style="display:flex;gap:12px">
-                      <div onClick="{{ m.prev }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ m.prevOp }};cursor:{{ m.prevCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
-                      <div onClick="{{ m.next }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ m.nextOp }};cursor:{{ m.nextCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
-                    </div>
-                    </div>
+                  <div style="position:absolute;inset:0;opacity:{{ m.op }};visibility:{{ m.vis }};transform:{{ m.tf }};pointer-events:{{ m.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s">
+                    <sc-for list="{{ m.layers }}" as="y" hint-placeholder-count="1">
+                      <div style="position:absolute;left:{{ y.l }};top:{{ y.t }};width:{{ y.w }};height:{{ y.h }};background:{{ y.bg }};transform:{{ y.tf }};transform-origin:0 0"></div>
+                    </sc-for>
                   </div>
                 </sc-for>
               </div>
+              <div style="flex:0 1 424px;min-width:min(100%, 300px);display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+                <div style="display:grid">
+                  <sc-for list="{{ members }}" as="m" hint-placeholder-count="1">
+                    <div style="grid-area:1 / 1;display:flex;flex-direction:column;gap:24px;opacity:{{ m.op }};visibility:{{ m.vis }};transform:{{ m.tf }};pointer-events:{{ m.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s">
+                      <span style="font-weight:600;font-size:clamp(20px, 1.46vw, 28px);line-height:1.5;letter-spacing:-0.02em;white-space:pre-line">{{ m.title }}</span>
+                      <span style="font-size:clamp(16px, 1.04vw, 20px);line-height:1.5;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:pre-line">{{ m.desc }}</span>
+                      <div style="display:flex;flex-direction:column;gap:12px">
+                        <div style="display:flex;align-items:center;gap:6px">
+                          <span style="font-weight:600;font-size:16px;line-height:1;white-space:nowrap">{{ m.en }}</span>
+                          <div style="width:1px;height:12px;background:rgb(85,85,85)"></div>
+                          <span style="font-size:16px;line-height:1;letter-spacing:-0.02em;white-space:nowrap">{{ m.ko }}</span>
+                        </div>
+                        <span style="font-size:16px;line-height:1;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:nowrap">CRD-CRG1-T2, UIUX Designer</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex;gap:12px">
+                  <div data-jbtn onClick="{{ aboutPrev }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ aboutPrevOp }};cursor:{{ aboutPrevCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+                  <div data-jbtn onClick="{{ aboutNext }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ aboutNextOp }};cursor:{{ aboutNextCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+                </div>
+              </div>
             </div>
           </section>
+            <div data-about-pc-spacer style="height:0px"></div>
+          </div>
 
-          <section data-screen-label="09 Our Journey" style="display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
+          <section data-journey-pc data-screen-label="09 Our Journey" style="display:flex;flex-direction:column;gap:clamp(36px, 3.125vw, 60px)">
             <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px">
               <div style="padding:12px 24px;border-radius:120px;background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:clamp(15px, 1.04vw, 20px);line-height:1;white-space:nowrap">Our Journey</div>
               <h2 style="margin:0;font-weight:700;font-size:clamp(28px, 2.5vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line">모아를 만들며,
 우리는 이렇게 성장했어요</h2>
             </div>
-            <div data-reveal="up" data-delay="100" onPointerDown="{{ journeyDown }}" onPointerMove="{{ journeyMove }}" onPointerUp="{{ journeyUp }}" onPointerCancel="{{ journeyUp }}" style="overflow:hidden;border-radius:20px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y">
-              <div data-slider-track style="display:flex;align-items:stretch;gap:40px;transform:{{ journeyT }};transition:transform .5s cubic-bezier(.65,0,.35,1)">
+            <div data-jcard data-reveal="up" data-delay="100" onPointerDown="{{ jSwDown }}" onPointerUp="{{ jSwUp }}" onPointerCancel="{{ jSwCancel }}" style="position:sticky;top:max(40px, calc(50vh - 400px));cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;border-radius:20px;background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);padding:clamp(28px, 3.125vw, 60px);display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+              <div style="display:grid">
                 <sc-for list="{{ journeys }}" as="j" hint-placeholder-count="1">
-                  <div style="flex:0 0 100%;min-width:0;border-radius:20px;background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);padding:clamp(28px, 3.125vw, 60px);display:flex;flex-direction:column;justify-content:space-between;gap:40px">
-                    <div style="display:flex;flex-direction:column;gap:48px">
+                    <div style="grid-area:1 / 1;opacity:{{ j.op }};visibility:{{ j.vis }};transform:{{ j.tf }};pointer-events:{{ j.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s;display:flex;flex-direction:column;gap:48px">
                       <div style="display:flex;flex-direction:column;gap:24px">
                         <span style="font-weight:600;font-size:16px;line-height:1.5">{{ j.label }}</span>
                         <div style="display:flex;flex-direction:column;gap:16px">
@@ -321,14 +321,14 @@
                         </sc-for>
                       </div>
                     </div>
-                    <div style="display:flex;gap:12px">
-                      <div onClick="{{ j.prev }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ j.prevOp }};cursor:{{ j.prevCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
-                      <div onClick="{{ j.next }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ j.nextOp }};cursor:{{ j.nextCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
-                    </div>
-                  </div>
                 </sc-for>
               </div>
+                    <div style="display:flex;gap:12px">
+                      <div data-jbtn onClick="{{ journeyPrev }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ journeyPrevOp }};cursor:{{ journeyPrevCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+                      <div data-jbtn onClick="{{ journeyNext }}" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ journeyNextOp }};cursor:{{ journeyNextCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+                    </div>
             </div>
+            <div data-journey-pc-spacer style="height:0px;margin-top:calc(-1 * clamp(36px, 3.125vw, 60px))"></div>
           </section>
         </div>
       </div>
@@ -337,7 +337,7 @@
 </sc-if>
 
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-  <section data-screen-label="01 Intro" style="position:relative;width:100%;aspect-ratio:720 / 405;overflow:hidden;background:url(assets/mo-intro.webp) center / cover no-repeat">
+  <section data-screen-label="01 Intro" style="position:relative;width:100%;aspect-ratio:1 / 1;overflow:hidden;background:url(assets/mo-intro.webp) center / cover no-repeat">
     <sc-if value="{{ hasVideo }}" hint-placeholder-val="{{ false }}">
       <video ref="{{ videoRef }}" data-src="{{ introVideoSrc }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" onTimeUpdate="{{ vTime }}" onLoadedMetadata="{{ vTime }}" onPlay="{{ vPlay }}" onPause="{{ vPause }}" onVolumeChange="{{ vVol }}" onClick="{{ vToggle }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer"></video>
     </sc-if>
@@ -379,8 +379,8 @@
     <div style="position:absolute;left:10%;top:80%;width:min(397.222vw, 2860px);height:min(397.222vw, 2860px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.36;pointer-events:none"></div>
     <div style="position:relative;max-width:720px;margin:0 auto;padding:min(22.222vw, 160px) min(6.667vw, 48px);display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
 
-      <div data-goal-pin style="position:relative">
-        <div data-goal-stick style="position:sticky;top:40px;display:flex;flex-direction:column;gap:160px">
+      <div data-mpin="goal" style="position:relative">
+        <div data-mpin-stick style="position:sticky;top:60px;display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
         <section data-screen-label="03 Goal" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
           <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:min(3.333vw, 24px)">
             <div style="padding:min(1.667vw, 12px) min(3.333vw, 24px);border-radius:min(16.667vw, 120px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px min(5.556vw, 40px) min(11.111vw, 80px) 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:min(2.778vw, 20px);line-height:1;white-space:nowrap">Goal</div>
@@ -428,9 +428,6 @@
           </sc-for>
         </div>
       </section>
-        </div>
-        <div data-goal-spacer style="height:{{ goalPinPad }}"></div>
-      </div>
 
       <section data-screen-label="05 Work Highlights" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
           <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:min(3.333vw, 24px)">
@@ -442,15 +439,15 @@
         </div>
       </section>
 
-      <section data-screen-label="06 Branding">
-        <div data-mo-stack style="position:relative">
-        <div style="position:sticky;top:40px;display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
+      <div data-mpin="brand" style="position:relative">
+        <div data-mpin-stick style="position:sticky;top:60px;display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
+      <section data-screen-label="06 Branding" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
           <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:min(3.333vw, 24px)">
             <div style="padding:min(1.667vw, 12px) min(3.333vw, 24px);border-radius:min(16.667vw, 120px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px min(5.556vw, 40px) min(11.111vw, 80px) 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:min(2.778vw, 20px);line-height:1;white-space:nowrap">Branding</div>
             <h2 style="margin:0;font-weight:700;font-size:min(6.667vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line;word-break:keep-all">모아의 브랜드를 이렇게 표현했어요</h2>
           </div>
-        <div style="position:relative;padding-bottom:calc(2 * min(13.889vw, 100px))">
-          <div data-stack-card data-reveal="up" style="position:relative;z-index:1">
+        <div data-mstack style="position:relative;padding-bottom:calc(2 * min(13.889vw, 100px))">
+          <div data-stack-card style="position:relative;z-index:1">
             <div style="position:relative;width:100%;aspect-ratio:624 / 420;border-radius:min(2.778vw, 20px);overflow:hidden;background:#fff url(assets/mo-symbol.webp) center / cover no-repeat">
               <span style="position:absolute;left:min(6.667vw, 48px);top:min(5.556vw, 40px);font-weight:600;font-size:min(2.778vw, 20px);line-height:1.3;letter-spacing:-0.02em;color:#000">Symbol</span>
             </div>
@@ -481,9 +478,6 @@
             </div>
           </div>
         </div>
-        </div>
-        <div style="aspect-ratio:624 / 840;margin-top:calc(2 * min(3.333vw, 24px) - 2 * min(13.889vw, 100px))"></div>
-        </div>
       </section>
 
       <section data-screen-label="07 Guide" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
@@ -509,36 +503,38 @@
         </div>
       </section>
 
-      <div data-about-pin style="position:relative">
-      <div data-about-stick style="position:sticky;top:40px;display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
+      <div data-mpin="about" style="position:relative">
+        <div data-mpin-stick style="position:sticky;top:60px;display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
       <section data-screen-label="08 About Us" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
           <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:min(3.333vw, 24px)">
             <div style="padding:min(1.667vw, 12px) min(3.333vw, 24px);border-radius:min(16.667vw, 120px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px min(5.556vw, 40px) min(11.111vw, 80px) 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:min(2.778vw, 20px);line-height:1;white-space:nowrap">About Us</div>
             <h2 style="margin:0;font-weight:700;font-size:min(6.667vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line;word-break:keep-all">토큰 아껴쓰조를 소개해요</h2>
           </div>
         <div data-reveal="up" data-delay="100" style="display:flex;flex-direction:column;gap:min(5.556vw, 40px)">
-          <div onPointerDown="{{ aboutDown }}" onPointerMove="{{ aboutMove }}" onPointerUp="{{ aboutUp }}" onPointerCancel="{{ aboutUp }}" style="overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y">
-            <div data-slider-track style="display:flex;align-items:center;gap:60px;transform:{{ aboutT }};transition:transform .5s cubic-bezier(.65,0,.35,1)">
+          <div onPointerDown="{{ aSwDown }}" onPointerUp="{{ aSwUp }}" onPointerCancel="{{ aSwCancel }}" style="cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;display:flex;align-items:center;gap:min(5.556vw, 40px)">
+            <div data-slider-track style="position:relative;width:min(33.333vw, 240px);height:min(45vw, 324px);flex-shrink:0;border-radius:min(2.222vw, 16px);overflow:hidden;background:rgb(66,75,102)">
               <sc-for list="{{ members }}" as="m" hint-placeholder-count="1">
-                <div style="flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:min(5.556vw, 40px)">
-                  <div style="position:relative;width:min(33.333vw, 240px);height:min(45vw, 324px);flex-shrink:0;border-radius:min(2.222vw, 16px);overflow:hidden;background:rgb(66,75,102)">
-                    <div style="position:absolute;left:0;top:0;width:240px;height:324px;transform:{{ moPhotoT }};transform-origin:0 0">
-                      <sc-for list="{{ m.layers }}" as="y" hint-placeholder-count="1">
-                        <div style="position:absolute;left:{{ y.l }};top:{{ y.t }};width:{{ y.w }};height:{{ y.h }};background:{{ y.bg }};transform:{{ y.tf }};transform-origin:0 0"></div>
-                      </sc-for>
-                    </div>
+                <div style="position:absolute;inset:0;opacity:{{ m.op }};visibility:{{ m.vis }};transform:{{ m.tf }};pointer-events:{{ m.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s">
+                  <div style="position:absolute;left:0;top:0;width:240px;height:324px;transform:{{ moPhotoT }};transform-origin:0 0">
+                    <sc-for list="{{ m.layers }}" as="y" hint-placeholder-count="1">
+                      <div style="position:absolute;left:{{ y.l }};top:{{ y.t }};width:{{ y.w }};height:{{ y.h }};background:{{ y.bg }};transform:{{ y.tf }};transform-origin:0 0"></div>
+                    </sc-for>
                   </div>
-                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:min(3.333vw, 24px)">
-                    <span style="font-weight:600;font-size:min(3.889vw, 28px);line-height:1.5;letter-spacing:-0.02em;word-break:keep-all">{{ m.title }}</span>
-                    <span style="font-size:min(2.778vw, 20px);line-height:1.5;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);word-break:keep-all">{{ m.desc }}</span>
-                    <div style="display:flex;flex-direction:column;gap:min(1.667vw, 12px)">
-                      <div style="display:flex;align-items:center;gap:min(0.833vw, 6px)">
-                        <span style="font-weight:600;font-size:min(2.222vw, 16px);line-height:1;white-space:nowrap">{{ m.en }}</span>
-                        <div style="width:1px;height:min(1.667vw, 12px);background:rgb(85,85,85)"></div>
-                        <span style="font-size:min(2.222vw, 16px);line-height:1;letter-spacing:-0.02em;white-space:nowrap">{{ m.ko }}</span>
-                      </div>
-                      <span style="font-size:min(2.222vw, 16px);line-height:1;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:nowrap">CRD-CRG1-T2, UIUX Designer</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="flex:1;min-width:0;display:grid">
+              <sc-for list="{{ members }}" as="m" hint-placeholder-count="1">
+                <div style="grid-area:1 / 1;align-self:center;display:flex;flex-direction:column;gap:min(3.333vw, 24px);opacity:{{ m.op }};visibility:{{ m.vis }};transform:{{ m.tf }};pointer-events:{{ m.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s">
+                  <span style="font-weight:600;font-size:min(3.889vw, 28px);line-height:1.5;letter-spacing:-0.02em;word-break:keep-all">{{ m.title }}</span>
+                  <span style="font-size:min(2.778vw, 20px);line-height:1.5;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);word-break:keep-all">{{ m.desc }}</span>
+                  <div style="display:flex;flex-direction:column;gap:min(1.667vw, 12px)">
+                    <div style="display:flex;align-items:center;gap:min(0.833vw, 6px)">
+                      <span style="font-weight:600;font-size:min(2.222vw, 16px);line-height:1;white-space:nowrap">{{ m.en }}</span>
+                      <div style="width:1px;height:min(1.667vw, 12px);background:rgb(85,85,85)"></div>
+                      <span style="font-size:min(2.222vw, 16px);line-height:1;letter-spacing:-0.02em;white-space:nowrap">{{ m.ko }}</span>
                     </div>
+                    <span style="font-size:min(2.222vw, 16px);line-height:1;letter-spacing:-0.02em;color:rgba(255,255,255,0.6);white-space:nowrap">CRD-CRG1-T2, UIUX Designer</span>
                   </div>
                 </div>
               </sc-for>
@@ -550,17 +546,18 @@
           </div>
         </div>
       </section>
+      <div data-mpin="journey" style="position:relative">
+        <div data-mpin-stick style="position:sticky;top:60px;display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
       <section data-screen-label="09 Our Journey" style="display:flex;flex-direction:column;gap:min(8.333vw, 60px)">
           <div data-reveal="up" style="display:flex;flex-direction:column;align-items:flex-start;gap:min(3.333vw, 24px)">
             <div style="padding:min(1.667vw, 12px) min(3.333vw, 24px);border-radius:min(16.667vw, 120px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px min(5.556vw, 40px) min(11.111vw, 80px) 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);font-size:min(2.778vw, 20px);line-height:1;white-space:nowrap">Our Journey</div>
             <h2 style="margin:0;font-weight:700;font-size:min(6.667vw, 48px);line-height:1.3;letter-spacing:-0.02em;white-space:pre-line;word-break:keep-all">모아를 만들며,
 우리는 이렇게 성장했어요</h2>
           </div>
-        <div data-reveal="up" data-delay="100" onPointerDown="{{ journeyDown }}" onPointerMove="{{ journeyMove }}" onPointerUp="{{ journeyUp }}" onPointerCancel="{{ journeyUp }}" style="overflow:hidden;border-radius:min(2.778vw, 20px);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y">
-          <div data-slider-track style="display:flex;align-items:stretch;gap:40px;transform:{{ journeyT }};transition:transform .5s cubic-bezier(.65,0,.35,1)">
+        <div data-reveal="up" data-delay="100" onPointerDown="{{ jSwDown }}" onPointerUp="{{ jSwUp }}" onPointerCancel="{{ jSwCancel }}" style="cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;border-radius:min(2.778vw, 20px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);padding:min(8.333vw, 60px);display:flex;flex-direction:column;justify-content:space-between;gap:min(5.556vw, 40px)">
+          <div style="display:grid">
             <sc-for list="{{ journeys }}" as="j" hint-placeholder-count="1">
-              <div style="flex:0 0 100%;min-width:0;border-radius:min(2.778vw, 20px);background:linear-gradient(rgba(255,255,255,0.04),rgba(255,255,255,0.04)), linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(33,137,255,0.1) 47.12%, rgba(255,255,255,0.1) 100%);box-shadow:0px 40px 80px 0px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);backdrop-filter:blur(40px) saturate(1.3);-webkit-backdrop-filter:blur(40px) saturate(1.3);padding:min(8.333vw, 60px);display:flex;flex-direction:column;justify-content:space-between;gap:min(5.556vw, 40px)">
-                <div style="display:flex;flex-direction:column;gap:min(6.667vw, 48px)">
+                <div style="grid-area:1 / 1;opacity:{{ j.op }};visibility:{{ j.vis }};transform:{{ j.tf }};pointer-events:{{ j.pe }};transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .45s;display:flex;flex-direction:column;gap:min(6.667vw, 48px)">
                   <div style="display:flex;flex-direction:column;gap:min(3.333vw, 24px)">
                     <span style="font-weight:600;font-size:min(2.222vw, 16px);line-height:1.5">{{ j.label }}</span>
                     <div style="display:flex;flex-direction:column;gap:min(2.222vw, 16px)">
@@ -577,18 +574,30 @@
                     </sc-for>
                   </div>
                 </div>
-                <div style="display:flex;gap:min(1.667vw, 12px)">
-                  <div onClick="{{ j.prev }}" style="width:min(5.556vw, 40px);height:min(5.556vw, 40px);border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ j.prevOp }};cursor:{{ j.prevCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg viewBox="0 0 20 20" style="width:min(2.778vw, 20px);height:min(2.778vw, 20px);display:block"><path d="M12.5 4.5L7 10l5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
-                  <div onClick="{{ j.next }}" style="width:min(5.556vw, 40px);height:min(5.556vw, 40px);border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ j.nextOp }};cursor:{{ j.nextCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg viewBox="0 0 20 20" style="width:min(2.778vw, 20px);height:min(2.778vw, 20px);display:block"><path d="M7.5 4.5L13 10l-5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
-                </div>
-              </div>
             </sc-for>
           </div>
+                <div style="display:flex;gap:min(1.667vw, 12px)">
+                  <div data-jbtn onClick="{{ journeyPrev }}" style="width:min(5.556vw, 40px);height:min(5.556vw, 40px);border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ journeyPrevOp }};cursor:{{ journeyPrevCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg viewBox="0 0 20 20" style="width:min(2.778vw, 20px);height:min(2.778vw, 20px);display:block"><path d="M12.5 4.5L7 10l5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+                  <div data-jbtn onClick="{{ journeyNext }}" style="width:min(5.556vw, 40px);height:min(5.556vw, 40px);border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);opacity:{{ journeyNextOp }};cursor:{{ journeyNextCur }};display:flex;align-items:center;justify-content:center;transition:background .25s, opacity .3s" style-hover="background:rgba(255,255,255,0.28)"><svg viewBox="0 0 20 20" style="width:min(2.778vw, 20px);height:min(2.778vw, 20px);display:block"><path d="M7.5 4.5L13 10l-5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+                </div>
         </div>
       </section>
+        </div>
+        <div data-mpin-spacer style="height:0px"></div>
       </div>
-      <div data-about-spacer style="height:0px"></div>
+        </div>
+        <div data-mpin-spacer style="height:0px"></div>
       </div>
+        </div>
+        <div data-mpin-spacer style="height:0px"></div>
+      </div>
+        </div>
+        <div data-mpin-spacer style="height:0px"></div>
+      </div>
+    </div>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:min(1.667vw, 12px);margin-top:calc(-1 * min(11.111vw, 80px) - 76px);padding-bottom:40px">
+      <div onClick="{{ toTop }}" aria-label="Scroll to top" style="width:30px;height:30px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(33,137,255,0.12) 50%, rgba(255,255,255,0.14) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.15);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s, transform .25s" style-hover="background:rgba(255,255,255,0.28)" style-active="transform:scale(0.94)"><svg viewBox="0 0 20 20" style="width:14px;height:14px;display:block"><path d="M4.5 12.75L10 7.25l5.5 5.5" style="fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+      <span style="font-size:12px;line-height:1;letter-spacing:0.04em;color:rgba(255,255,255,0.6)">Scroll to Top</span>
     </div>
   </div>
 </sc-if>
@@ -741,6 +750,26 @@ class Component extends DCLogic {
         I('사용자 피드백을 반영하며\n꾸준히 활용할 수 있는 서비스로 발전시켜 나가요')] }
     ].map(j => ({ ...j, sub: j.sub || '', hasSub: !!j.sub }));
   }
+  // Our Journey: 좌우로 끌거나 스와이프하면 이전/다음 텍스트로
+  jSwDown = e => { if (e.button !== undefined && e.button !== 0) return; if (e.target.closest && e.target.closest('[data-jbtn]')) return; this._jsw = { x: e.clientX, y: e.clientY }; e.currentTarget.style.cursor = 'grabbing'; };
+  jSwCancel = e => { this._jsw = null; if (e && e.currentTarget) e.currentTarget.style.cursor = 'grab'; };
+  jSwUp = e => {
+    const d = this._jsw; this._jsw = null; e.currentTarget.style.cursor = 'grab'; if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    const n = this.journeyData().length, dir = dx < 0 ? 1 : -1;
+    this.setState(s => ({ journeyIdx: Math.max(0, Math.min(n - 1, s.journeyIdx + dir)) }));
+  };
+  // Our Team: 좌우로 끌거나 스와이프하면 이전/다음 멤버로
+  aSwDown = e => { if (e.button !== undefined && e.button !== 0) return; if (e.target.closest && e.target.closest('[data-jbtn]')) return; this._asw = { x: e.clientX, y: e.clientY }; e.currentTarget.style.cursor = 'grabbing'; };
+  aSwCancel = e => { this._asw = null; if (e && e.currentTarget) e.currentTarget.style.cursor = 'grab'; };
+  aSwUp = e => {
+    const d = this._asw; this._asw = null; e.currentTarget.style.cursor = 'grab'; if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    const n = this.aboutData().length, dir = dx < 0 ? 1 : -1;
+    this.setState(s => ({ aboutIdx: Math.max(0, Math.min(n - 1, s.aboutIdx + dir)) }));
+  };
   swapBrand = () => this.setState(s => ({ brandFront: s.brandFront === 'logo' ? 'symbol' : 'logo' }));
 
   componentDidMount() {
@@ -904,25 +933,97 @@ class Component extends DCLogic {
         else if (t !== this._aboutSeen) { const up = t > this._aboutSeen; this._aboutSeen = t; if (up && t > this.state.aboutIdx) this.setState({ aboutIdx: t }); }
       }
     }
+    const apc = root.querySelector('[data-about-pc]');
+    if (apc) {
+      // PC About Us: 화면 중앙에 고정 → 스크롤로 멤버 넘김 → 끝나면 아래로 진행 (위로 스크롤 시 역순)
+      const sec = apc.firstElementChild, n = this.aboutData().length, STEP = 360;
+      const ptNeed = Math.max(40, Math.round((vh - sec.offsetHeight) / 2)) + 'px';
+      if (sec.style.top !== ptNeed) sec.style.top = ptNeed;
+      const sp = apc.querySelector('[data-about-pc-spacer]'), need = ((n - 1) * STEP + 200) + 'px';
+      if (sp && sp.style.height !== need) sp.style.height = need;
+      const s = parseFloat(ptNeed) - apc.getBoundingClientRect().top;
+      const t = Math.max(0, Math.min(n - 1, Math.floor(s / STEP)));
+      if (t !== this._aboutPcSeen) { this._aboutPcSeen = t; if (t !== this.state.aboutIdx) this.setState({ aboutIdx: t }); }
+    }
+    const jpc = root.querySelector('[data-journey-pc]');
+    if (jpc) {
+      // PC Our Journey: 카드가 화면 중앙에 고정 → 스크롤로 다음 단계 → 끝나면 아래로 진행 (위로 스크롤 시 역순)
+      const card = jpc.querySelector('[data-jcard]'), hdr = jpc.firstElementChild, n = this.journeyData().length, STEP = 360;
+      const ptNeed = Math.max(40, Math.round((vh - card.offsetHeight) / 2)) + 'px';
+      if (card.style.top !== ptNeed) card.style.top = ptNeed;
+      const sp = jpc.querySelector('[data-journey-pc-spacer]'), need = ((n - 1) * STEP + 200) + 'px';
+      if (sp && sp.style.height !== need) sp.style.height = need;
+      const natTop = hdr.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(jpc).rowGap) || 0);
+      const s = parseFloat(ptNeed) - natTop;
+      const t = Math.max(0, Math.min(n - 1, Math.floor(s / STEP)));
+      if (t !== this._journeyPcSeen) { this._journeyPcSeen = t; if (t !== this.state.journeyIdx) this.setState({ journeyIdx: t }); }
+    }
+    if (mob) {
+      // 모바일 Goal/Branding/About Us/Our Journey: 상단 60px에 고정 → 세로 스크롤로 다음 카드(가로) → 끝나면 아래로 진행, 위로 스크롤 시 역순
+      const STEP = 320, TOP = 60; this._mSeen = this._mSeen || {};
+      root.querySelectorAll('[data-mpin]').forEach(w => {
+        const key = w.getAttribute('data-mpin');
+        const cards = key === 'goal' ? w.querySelectorAll('[data-goal-card]') : key === 'brand' ? w.querySelectorAll('[data-stack-card]') : null;
+        const n = cards ? cards.length : (key === 'about' ? this.aboutData() : this.journeyData()).length;
+        if (!n) return;
+        const sp = w.querySelector(':scope > [data-mpin-spacer]');
+        if (key === 'brand') {
+          // 모바일 Branding: PC처럼 위아래 스택 — 24px 간격 리스트 → 스크롤하면 카드가 올라와 100px(720 기준) 간격으로 겹쳐 쌓임, 아래 콘텐츠는 80px 간격 유지
+          const st = w.querySelector('[data-mstack]'), ch = cards[0].offsetHeight, vw0 = window.innerWidth;
+          const g = Math.min(vw0 * 0.03333, 24), o = Math.min(vw0 * 0.13889, 100), step = Math.max(0, ch + g - o);
+          const bneed = Math.round(step * (n - 1) + 160) + 'px'; if (sp && sp.style.height !== bneed) sp.style.height = bneed;
+          const s = Math.max(0, Math.min(step * (n - 1) + 160, TOP - w.getBoundingClientRect().top));
+          let last = 0;
+          for (let k = 1; k < n; k++) { const y = Math.max(0, k * step - s); last = y; cards[k].style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; }
+          if (st) { const pb = ((n - 1) * o + last).toFixed(1) + 'px'; if (st.style.paddingBottom !== pb) st.style.paddingBottom = pb; }
+          return;
+        }
+        const need = ((n - 1) * STEP + 160) + 'px';
+        if (sp && sp.style.height !== need) sp.style.height = need;
+        const gw = key === 'goal' ? w.querySelector('[data-goal]') : null;
+        if (gw) { const tr = gw.querySelector('[data-goal-track]'), lc = cards[n - 1]; if (tr && lc) { const pr = Math.max(20, gw.clientWidth - lc.offsetWidth) + 'px'; if (tr.style.paddingRight !== pr) tr.style.paddingRight = pr; } }
+        const t = Math.max(0, Math.min(n - 1, Math.floor((TOP - w.getBoundingClientRect().top) / STEP + 0.4)));
+        const first = this._mSeen[key] === undefined;
+        if (gw && this._mSeen[key] !== t) {
+          const x = Math.min(cards[t].offsetLeft, gw.scrollWidth - gw.clientWidth);
+          this.goalIdx = t; this.goalWant = t; cancelAnimationFrame(gw._tw);
+          if (first) gw.scrollLeft = x; else gw.scrollTo({ left: x, behavior: 'smooth' });
+        }
+        if (this._mSeen[key] === t) return;
+        this._mSeen[key] = t;
+        if (gw) {}
+        else if (key === 'brand') { const tr = w.querySelector('[data-mpin-track]'); if (tr) tr.style.transform = 'translate3d(' + (-cards[t].offsetLeft) + 'px,0,0)'; }
+        else if (key === 'about') { if (this.state.aboutIdx !== t) this.setState({ aboutIdx: t }); }
+        else if (this.state.journeyIdx !== t) this.setState({ journeyIdx: t });
+      });
+    }
     const ms = root.querySelector('[data-mo-stack]');
     if (ms) {
-      const pin = ms.firstElementChild, pt = parseFloat(getComputedStyle(pin).top) || 0;
-      const s = Math.max(0, pt - ms.getBoundingClientRect().top);
+      // 모바일 브랜딩: PC와 동일 — 타이틀+카드 묶음이 화면 세로 중앙에 고정, 스크롤하면 카드가 올라와 겹쳐 쌓임
+      const pin = ms.firstElementChild;
+      const ptNeed = Math.max(40, Math.round((vh - pin.offsetHeight) / 2)) + 'px';
+      if (pin.style.top !== ptNeed) pin.style.top = ptNeed;
+      const pt = parseFloat(ptNeed);
       const sc = pin.querySelectorAll('[data-stack-card]'), ch = sc[0] ? sc[0].offsetHeight : 0;
-      const g = Math.min(window.innerWidth * 0.03333, 24), o = Math.min(window.innerWidth * 0.13889, 100);
-      for (let k = 1; k < sc.length; k++) sc[k].style.transform = 'translate3d(0,' + Math.max(0, k * (ch + g - o) - s).toFixed(1) + 'px,0)';
+      const g = Math.min(window.innerWidth * 0.03333, 24), o = Math.min(window.innerWidth * 0.13889, 100), step = Math.max(0, ch + g - o);
+      const msp = ms.querySelector('[data-mo-brand-spacer]');
+      if (msp) { const need = Math.round(step * (sc.length - 1) + 80) + 'px'; if (msp.style.height !== need) msp.style.height = need; }
+      const s = Math.max(0, pt - ms.getBoundingClientRect().top);
+      for (let k = 1; k < sc.length; k++) sc[k].style.transform = 'translate3d(0,' + Math.max(0, k * step - s).toFixed(1) + 'px,0)';
     }
     const bp = root.querySelector('[data-brand-pin]');
     if (bp) {
-      const pin = bp.firstElementChild, pt = parseFloat(getComputedStyle(pin).top) || 0;
-      const D = Math.max(1, bp.offsetHeight - pin.offsetHeight), s = pt - bp.getBoundingClientRect().top;
-      const sc = bp.querySelectorAll('[data-stack-card]'), seg = [[0.04, 0.44], [0.52, 0.92]];
-      for (let k = 1; k < sc.length; k++) {
-        const [x, y] = seg[k - 1] || [0, 1];
-        const p = Math.max(0, Math.min(1, (s / D - x) / (y - x)));
-        const e = 1 - Math.pow(1 - p, 3);
-        sc[k].style.transform = 'translate3d(0,' + ((1 - e) * vh).toFixed(1) + 'px,0)';
-      }
+      const pin = bp.firstElementChild;
+      // 멈춰 있는 동안 타이틀+쌓인 카드 묶음이 뷰포트 세로 중앙에 오도록
+      const ptNeed = Math.max(40, Math.round((vh - pin.offsetHeight) / 2)) + 'px';
+      if (pin.style.top !== ptNeed) pin.style.top = ptNeed;
+      const pt = parseFloat(ptNeed);
+      const sc = bp.querySelectorAll('[data-stack-card]'), ch = sc[0] ? sc[0].offsetHeight : 0;
+      const G = 24, O = 100, step = Math.max(0, ch + G - O);
+      const sp = bp.querySelector('[data-brand-spacer]');
+      if (sp) { const need = Math.round(step * (sc.length - 1) + 160) + 'px'; if (sp.style.height !== need) sp.style.height = need; }
+      const s = Math.max(0, pt - bp.getBoundingClientRect().top);
+      for (let k = 1; k < sc.length; k++) sc[k].style.transform = 'translate3d(0,' + Math.max(0, k * step - s).toFixed(1) + 'px,0)';
     }
     const pl = root.querySelector('[data-process]');
     if (pl) {
@@ -1027,7 +1128,7 @@ class Component extends DCLogic {
       vPct: (this.state.vDur ? (this.state.vCur / this.state.vDur) * 100 : 0) + '%',
       vToggle: this.vToggle, vTime: this.vTime, vPlay: this.vPlay, vPause: this.vPause, vVol: this.vVol, vMute: this.vMute, vFull: this.vFull,
       vSeekDown: this.vSeekDown, vSeekMove: this.vSeekMove, vSeekUp: this.vSeekUp,
-      gDown: this.gDown, gMove: this.gMove, gUp: this.gUp, gClick: this.gClick, gSDown: this.gSDown, gSUp: this.gSUp, gSCancel: this.gSCancel, gTS: this.gTS, gTM: this.gTM, gTE: this.gTE, swapBrand: this.swapBrand,
+      gDown: this.gDown, gMove: this.gMove, gUp: this.gUp, gClick: this.gClick, gSDown: this.gSDown, gSUp: this.gSUp, gSCancel: this.gSCancel, gTS: this.gTS, gTM: this.gTM, gTE: this.gTE, swapBrand: this.swapBrand, toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }), aSwDown: this.aSwDown, aSwUp: this.aSwUp, aSwCancel: this.aSwCancel, jSwDown: this.jSwDown, jSwUp: this.jSwUp, jSwCancel: this.jSwCancel,
       ...(() => {
         const lf = this.state.brandFront === 'logo';
         const front = 'translateY(clamp(72px, 5vw, 96px))', back = 'translateY(0px)';
@@ -1057,8 +1158,18 @@ class Component extends DCLogic {
         op: open === i ? 1 : 0,
         toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i }))
       })),
-      ...this.slider('about', this.aboutData(), 'members', 'aboutT', 60),
-      ...this.slider('journey', this.journeyData(), 'journeys', 'journeyT', 40)
+      ...(() => {
+        // Our Team: 버튼은 고정, 이미지·텍스트만 교체(옆에서 살짝)
+        const o = this.slider('about', this.aboutData(), 'members', 'aboutT', 60), ai = this.state.aboutIdx;
+        o.members = o.members.map((m, i) => ({ ...m, op: i === ai ? 1 : 0, vis: i === ai ? 'visible' : 'hidden', tf: i === ai ? 'translateX(0)' : (i > ai ? 'translateX(32px)' : 'translateX(-32px)'), pe: i === ai ? 'auto' : 'none' }));
+        return o;
+      })(),
+      ...(() => {
+        // Our Journey: 컨테이너·버튼은 고정, 텍스트만 교체(페이드)
+        const o = this.slider('journey', this.journeyData(), 'journeys', 'journeyT', 40), ji = this.state.journeyIdx;
+        o.journeys = o.journeys.map((j, i) => ({ ...j, op: i === ji ? 1 : 0, vis: i === ji ? 'visible' : 'hidden', tf: i === ji ? 'translateX(0)' : (i > ji ? 'translateX(32px)' : 'translateX(-32px)'), pe: i === ji ? 'auto' : 'none' }));
+        return o;
+      })()
     };
   }
 }
