@@ -94,6 +94,7 @@ window.__resourceBlobs = Object.assign(window.__resourceBlobs || {}, { "./MoaScr
 
   <div style="position:relative;padding:clamp(100px, 8.33vw, 160px) 20px clamp(120px, 10.4vw, 200px);overflow:clip">
     <div style="position:absolute;left:92%;top:23.6%;width:2100px;height:2040px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.32;pointer-events:none"></div>
+    <div data-guide-glow style="position:absolute;left:92%;top:62%;width:2100px;height:2040px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.32;pointer-events:none"></div>
     <div style="position:absolute;left:22.8%;top:92.8%;width:3000px;height:2400px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.36;pointer-events:none"></div>
 
     <div style="position:relative;max-width:1304px;margin:0 auto;padding-right:min(100px, max(0px, calc(100vw - 1244px)));display:flex;flex-direction:column;gap:clamp(100px, 8.33vw, 160px)">
@@ -105,7 +106,7 @@ window.__resourceBlobs = Object.assign(window.__resourceBlobs || {}, { "./MoaScr
             <div style="pointer-events:auto;position:sticky;top:max(40px, calc(50vh - 320px));width:360px;height:640px;border-radius:16px;overflow:hidden;isolation:isolate">
               <div data-phone="goal" style="position:absolute;inset:0;opacity:1"><dc-import name="MoaScreen" screen="goal" hint-size="360px,640px"></dc-import></div>
               <div data-phone="feature" style="position:absolute;inset:0;opacity:0"><dc-import name="MoaScreen" screen="feature" hint-size="360px,640px"></dc-import></div>
-              <div data-phone="guide" style="position:absolute;inset:0;opacity:0;background:#000"><video src="assets/video/userguide-pc.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video></div>
+              <div data-phone="guide" style="position:absolute;inset:0;opacity:0;background:#000"><video data-guide-vid="1" src="assets/video/userguide-pc.mp4" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video></div>
               <div data-phone="team" style="position:absolute;inset:0;opacity:0"><dc-import name="MoaScreen" screen="team" hint-size="360px,640px"></dc-import></div>
             </div>
             </div>
@@ -395,6 +396,7 @@ window.__resourceBlobs = Object.assign(window.__resourceBlobs || {}, { "./MoaScr
 
   <div style="position:relative;overflow:clip">
     <div style="position:absolute;left:95%;top:18%;width:min(277.778vw, 2000px);height:min(333.333vw, 2400px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.28;pointer-events:none"></div>
+    <div data-guide-glow style="position:absolute;left:95%;top:58%;width:min(277.778vw, 2000px);height:min(333.333vw, 2400px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.28;pointer-events:none"></div>
     <div style="position:absolute;left:10%;top:80%;width:min(397.222vw, 2860px);height:min(397.222vw, 2860px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.36;pointer-events:none"></div>
     <div style="position:relative;max-width:720px;margin:0 auto;padding:min(22.222vw, 160px) min(6.667vw, 48px);display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
 
@@ -650,6 +652,8 @@ class Component extends DCLogic {
   featSwUp = e => { const s = this.sw; this.sw = null; if (!s) return; if (s.lock !== 'x') return; const cur = this.state.featTab || 0, t = this.featTrackRef.current, th = Math.min(60, (t ? t.clientWidth : 300) * 0.15); let nx = cur; if (s.dx < -th && cur < 2) nx = cur + 1; else if (s.dx > th && cur > 0) nx = cur - 1; if (nx === cur) this.placeTrack(0, true); else this.setFeat(nx); };
   syncFeat(reset) { this.placeTrack(0, !!reset); this.syncVids(); }
   // Features 탭 영상 · Our Team 캐릭터 영상: 해당 항목이 화면에 노출되면 처음부터, 2초 뒤 재생
+  // User Guide 뒤 그라데이션: Process와 같은 글로우를 User Guide 섹션 높이에 맞춤
+  placeGlow = () => { const root = (this.rootRef && this.rootRef.current) || document; root.querySelectorAll('[data-guide-glow]').forEach(g => { const c = g.parentElement, s = c.querySelector('[data-screen-label="07 Guide"]'); if (!s || !s.offsetHeight) return; const cr = c.getBoundingClientRect(), sr = s.getBoundingClientRect(), t = Math.round(sr.top - cr.top + sr.height / 2) + 'px'; if (g.style.top !== t) g.style.top = t; }); };
   syncVids = () => {
     const root = (this.rootRef && this.rootRef.current) || document, vh = window.innerHeight, cur = this.state.featTab || 0, ai = this.state.aboutIdx || 0;
     const list = this.featRefs.map((r, i) => [r.current, i === cur, i === 0 ? 1000 : 0]);
@@ -823,9 +827,9 @@ class Component extends DCLogic {
   swapBrand = () => this.setState(s => ({ brandFront: s.brandFront === 'logo' ? 'symbol' : 'logo' }));
 
   componentDidMount() {
-    setTimeout(() => { this.syncVideo(); this.syncFeat(); }, 0);
+    setTimeout(() => { this.syncVideo(); this.syncFeat(); this.placeGlow(); }, 0);
     this.onResize = () => { this.setState({ vw: window.innerWidth, vh: window.innerHeight }); this.req(); this.placeTrack(0, false); };
-    this.onScroll = () => { this.req(); this.heroWatch(); this.updSb(); this.syncVids(); };
+    this.onScroll = () => { this.req(); this.heroWatch(); this.updSb(); this.syncVids(); this.placeGlow(); };
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     document.body.style.overflow = ''; document.documentElement.style.overflow = '';
@@ -837,7 +841,7 @@ class Component extends DCLogic {
     this.req();
   }
   isEmbed() { return typeof location !== 'undefined' && /[?&]embed=1/.test(location.search); }
-  componentDidUpdate() { this.syncVideo(); this.syncVids(); const m = this.state.vw < 1100; if (m !== this._lastMob) { this._lastMob = m; this.curScreen = null; setTimeout(() => this.syncFeat(), 0); } this.scan(); this.req(); }
+  componentDidUpdate() { this.syncVideo(); this.syncVids(); this.placeGlow(); const m = this.state.vw < 1100; if (m !== this._lastMob) { this._lastMob = m; this.curScreen = null; setTimeout(() => this.syncFeat(), 0); } this.scan(); this.req(); }
   initSmooth() {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const sm = this.sm = { cur: window.scrollY, tgt: window.scrollY, on: false, raf: 0 };
@@ -1156,6 +1160,9 @@ class Component extends DCLogic {
         const prev = this.curScreen;
         const dir = prev ? Math.sign(order.indexOf(act) - order.indexOf(prev)) || 1 : 0;
         this.curScreen = act;
+        // User Guide 플로팅 영상: 섹션 진입 2초 뒤 처음부터 재생, 벗어나면 정지 후 리셋
+        const gv = root.querySelector('video[data-guide-vid]');
+        if (gv) { clearTimeout(gv._gt); gv.pause(); try { gv.currentTime = 0; } catch (e) {} if (act === 'guide') gv._gt = setTimeout(() => { if (this.curScreen === 'guide') { gv.muted = true; gv.loop = true; gv.play().catch(() => {}); } }, 2000); }
         this.z = (this.z || 10) + 1;
         root.querySelectorAll('[data-phone]').forEach(l => {
           const id = l.getAttribute('data-phone');
