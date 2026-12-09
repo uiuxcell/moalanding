@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>html,body{margin:0;background:#1a1a1f;overflow:hidden}a{color:#8fb4ff}a:hover{color:#fff}</style></helmet>
+<div ref="{{ wrapRef }}" style="width:100vw;height:100vh;overflow:hidden;position:relative">
+  <iframe src="index.html" style="position:absolute;left:0;top:0;width:1440px;height:{{ frameH }};border:0;display:block;transform-origin:0 0;transform:{{ frameT }}"></iframe>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { w: 1440, h: 900 };
+  wrapRef = React.createRef();
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth, h: window.innerHeight });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const s = Math.min(1, this.state.w / 1440);
+    return { wrapRef: this.wrapRef, frameT: `scale(${s})`, frameH: `${this.state.h / s}px` };
+  }
+}
+</script>
+</body>
+</html>
