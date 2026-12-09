@@ -869,7 +869,7 @@ class Component extends DCLogic {
     window.addEventListener('keydown', this.smStop);
     window.addEventListener('pointerdown', this.smStop);
   }
-  vidSrc(mob) { return this.P('introVideoSrc', 'vid') || (mob ? 'assets/video/intro-mo.mp4' : 'assets/video/intro-pc.mp4'); }
+  vidSrc(mob) { return this.P('introVideoSrc', 'vid') || (mob ? 'https://pub-94226ac6f8d0407eb80f76dfaf6a70f1.r2.dev/intro-mo.mp4' : 'https://pub-94226ac6f8d0407eb80f76dfaf6a70f1.r2.dev/intro-pc.mp4'); }
   syncVideo() { const v = this.videoRef && this.videoRef.current, s = this.vidSrc(this.state.vw < 1100); if (v && s && v.dataset.orig !== s) { v.dataset.orig = s; v.src = s; this.makeSeekable(v, s); v.muted = true; this.setState({ vMuted: true }); clearTimeout(this.startT); this.heroLeft = window.scrollY > 40; if (!this.heroLeft) { this.armSound(); this.startT = setTimeout(() => { if (window.scrollY <= 40 && !this.heroLeft && v.paused) { v.currentTime = 0; v.play().catch(() => {}); } }, 3000); } else v.pause(); } }
   makeSeekable(v, s) {
     if (this.blobFor === s) return; this.blobFor = s;
