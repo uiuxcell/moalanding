@@ -93,9 +93,9 @@ window.__resourceBlobs = Object.assign(window.__resourceBlobs || {}, { "./MoaScr
   </section>
 
   <div style="position:relative;padding:clamp(100px, 8.33vw, 160px) 20px clamp(120px, 10.4vw, 200px);overflow:clip">
-    <div style="position:absolute;left:92%;top:23.6%;width:2100px;height:2040px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.32;pointer-events:none"></div>
-    <div data-guide-glow style="position:absolute;left:92%;top:62%;width:2100px;height:2040px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.32;pointer-events:none"></div>
-    <div style="position:absolute;left:22.8%;top:92.8%;width:3000px;height:2400px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.36;pointer-events:none"></div>
+    <div data-glow style="position:absolute;left:92%;top:23.6%;width:2100px;height:2040px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.32;pointer-events:none"></div>
+    <div data-glow data-guide-glow style="position:absolute;left:50%;top:62%;width:2100px;height:2040px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(58,52,200), rgba(58,52,200,0));opacity:0.26;pointer-events:none"></div>
+    <div data-glow style="position:absolute;left:22.8%;top:92.8%;width:3000px;height:2400px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.36;pointer-events:none"></div>
 
     <div style="position:relative;max-width:1304px;margin:0 auto;padding-right:min(100px, max(0px, calc(100vw - 1244px)));display:flex;flex-direction:column;gap:clamp(100px, 8.33vw, 160px)">
 
@@ -395,9 +395,9 @@ window.__resourceBlobs = Object.assign(window.__resourceBlobs || {}, { "./MoaScr
   </section>
 
   <div style="position:relative;overflow:clip">
-    <div style="position:absolute;left:95%;top:18%;width:min(277.778vw, 2000px);height:min(333.333vw, 2400px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.28;pointer-events:none"></div>
-    <div data-guide-glow style="position:absolute;left:95%;top:58%;width:min(277.778vw, 2000px);height:min(333.333vw, 2400px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.28;pointer-events:none"></div>
-    <div style="position:absolute;left:10%;top:80%;width:min(397.222vw, 2860px);height:min(397.222vw, 2860px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.36;pointer-events:none"></div>
+    <div data-glow style="position:absolute;left:95%;top:18%;width:min(277.778vw, 2000px);height:min(333.333vw, 2400px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.28;pointer-events:none"></div>
+    <div data-glow data-guide-glow style="position:absolute;left:50%;top:58%;width:min(277.778vw, 2000px);height:min(333.333vw, 2400px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(58,52,200), rgba(58,52,200,0));opacity:0.23;pointer-events:none"></div>
+    <div data-glow style="position:absolute;left:10%;top:80%;width:min(397.222vw, 2860px);height:min(397.222vw, 2860px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgb(32,99,255), rgba(32,99,255,0));opacity:0.36;pointer-events:none"></div>
     <div style="position:relative;max-width:720px;margin:0 auto;padding:min(22.222vw, 160px) min(6.667vw, 48px);display:flex;flex-direction:column;gap:min(22.222vw, 160px)">
 
       <div data-mpin="goal" style="position:relative">
@@ -653,7 +653,13 @@ class Component extends DCLogic {
   syncFeat(reset) { this.placeTrack(0, !!reset); this.syncVids(); }
   // Features 탭 영상 · Our Team 캐릭터 영상: 해당 항목이 화면에 노출되면 처음부터, 2초 뒤 재생
   // User Guide 뒤 그라데이션: Process와 같은 글로우를 User Guide 섹션 높이에 맞춤
-  placeGlow = () => { const root = (this.rootRef && this.rootRef.current) || document; root.querySelectorAll('[data-guide-glow]').forEach(g => { const c = g.parentElement, s = c.querySelector('[data-screen-label="07 Guide"]'); if (!s || !s.offsetHeight) return; const cr = c.getBoundingClientRect(), sr = s.getBoundingClientRect(), t = Math.round(sr.top - cr.top + sr.height / 2) + 'px'; if (g.style.top !== t) g.style.top = t; }); };
+  placeGlow = () => { const root = (this.rootRef && this.rootRef.current) || document;
+    // 배경 글로우 일렁임: 글로우마다 다른 속도로 천천히 이동·확대·밝기 변화
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) root.querySelectorAll('[data-glow]').forEach((g, i) => { if (g._wave || !g.animate) return; const o = parseFloat(getComputedStyle(g).opacity) || 0.3, T = (x, y, s) => 'translate(' + (-50 + x) + '%,' + (-50 + y) + '%) scale(' + s + ')';
+      // 글로우마다 서로 다른 불규칙 경로·주기 + 왕복 재생 → 같은 패턴이 반복돼 보이지 않게
+      const P = [[[0,0,1,1],[6,-9,1.16,1.25],[13,-3,1.05,0.8],[9,8,1.22,1.35],[-4,11,0.9,0.7],[-11,2,1.1,1.15],[-5,-7,0.95,0.85]], [[0,0,1,1],[-9,5,0.88,0.75],[-3,12,1.18,1.3],[8,7,1.06,0.9],[12,-4,1.24,1.4],[3,-10,0.93,0.72],[-7,-5,1.12,1.1]], [[0,0,1,1],[10,6,1.2,1.3],[2,13,0.9,0.78],[-10,6,1.14,1.2],[-13,-5,0.94,0.7],[-2,-11,1.22,1.38],[8,-6,1.04,0.9]]][i % 3];
+      g._wave = g.animate(P.map(k => ({ transform: T(k[0], k[1], k[2]), opacity: Math.min(1, o * k[3]) })), { duration: [23000, 31000, 19000, 27000, 37000][i % 5], iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: -[3000, 11000, 7000, 17000, 5000][i % 5] }); });
+    root.querySelectorAll('[data-guide-glow]').forEach(g => { const c = g.parentElement, s = c.querySelector('[data-screen-label="07 Guide"]'); if (!s || !s.offsetHeight) return; const cr = c.getBoundingClientRect(), sr = s.getBoundingClientRect(), t = Math.round(sr.top - cr.top + sr.height / 2) + 'px'; if (g.style.top !== t) g.style.top = t; }); };
   syncVids = () => {
     const root = (this.rootRef && this.rootRef.current) || document, vh = window.innerHeight, cur = this.state.featTab || 0, ai = this.state.aboutIdx || 0;
     const list = this.featRefs.map((r, i) => [r.current, i === cur, i === 0 ? 1000 : 0]);
