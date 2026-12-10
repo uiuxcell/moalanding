@@ -665,10 +665,13 @@ class Component extends DCLogic {
   fireConfetti = () => {
     const c = window.confetti; if (!c || window.innerWidth < 1100) return;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const end = Date.now() + 900, colors = ['#2063ff', '#7b6bff', '#ffffff', '#ffd23f', '#ff5fa2', '#3ee0c5'];
+    // 이전(0.9초 흘림)과 '퐝!'의 중간 — 약 0.4초 동안 짧게 몰아서 터뜨림, 쪽당 약 120개
+    // 블루·퍼플 계열만 / 배포 페이지처럼 위로 넓게 퍼지되 조금 더 힘있게 (6등분 기준 3번째 구역 근처까지)
+    const colors = ['#2063ff', '#4f7dff', '#3a34c8', '#6b5cff', '#8f7dff'], end = Date.now() + 400;
+    const v = Math.max(62, Math.round(window.innerWidth * 0.04)), base = { spread: 75, startVelocity: v, colors, ticks: 250, zIndex: 9999 };
     const frame = () => {
-      c({ particleCount: 2, angle: 60, spread: 60, startVelocity: 55, origin: { x: 0, y: 0.65 }, colors, zIndex: 9999 });
-      c({ particleCount: 2, angle: 120, spread: 60, startVelocity: 55, origin: { x: 1, y: 0.65 }, colors, zIndex: 9999 });
+      c({ ...base, particleCount: 5, angle: 55, origin: { x: 0, y: 0.7 } });
+      c({ ...base, particleCount: 5, angle: 125, origin: { x: 1, y: 0.7 } });
       if (Date.now() < end) requestAnimationFrame(frame);
     };
     frame();
