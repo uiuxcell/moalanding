@@ -670,8 +670,8 @@ class Component extends DCLogic {
     const colors = ['#2063ff', '#4f7dff', '#3a34c8', '#6b5cff', '#8f7dff'], end = Date.now() + 400;
     const v = Math.max(62, Math.round(window.innerWidth * 0.04)), base = { spread: 75, startVelocity: v, colors, ticks: 250, zIndex: 9999 };
     const frame = () => {
-      c({ ...base, particleCount: 5, angle: 55, origin: { x: 0, y: 0.7 } });
-      c({ ...base, particleCount: 5, angle: 125, origin: { x: 1, y: 0.7 } });
+      c({ ...base, particleCount: 5, angle: 55, origin: { x: 0, y: 0.88 } });
+      c({ ...base, particleCount: 5, angle: 125, origin: { x: 1, y: 0.88 } });
       if (Date.now() < end) requestAnimationFrame(frame);
     };
     frame();
